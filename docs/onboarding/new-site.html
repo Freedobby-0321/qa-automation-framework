@@ -133,6 +133,7 @@ npm run test:api -- --site=&lt;이름&gt;
 <li>합류는 <code>.github/workflows/*.yml</code>의 <code>matrix</code>에서 사이트 목록에 이름을 한 줄 더하는 일이다.</li>
 <li>저장소 비밀 값은 비밀번호가 필요한 사이트에만 쓰고, 포크에서 온 PR에는 전달되지 않는다.</li>
 </ul>
+<p>QA 현황 대시보드에 올리려면 <code>site.json</code>에 <code>&quot;dashboard&quot;: true</code>를 더한다. <strong>저장소와 Pages가 공개이면 케이스 제목, 결함 내용이 누구에게나 보인다.</strong> 공개해도 되는 사이트에만 켠다. 알려진 결함은 <code>docs/defects.md</code> 표의 <code>사이트</code>, <code>케이스</code> 열에 같은 ID로 적어야 대시보드가 만들어진다.</p>
 <h2>7. 끝내기 전</h2>
 <ul>
 <li><input disabled="" type="checkbox"> 기획서와 명세가 승인됐다</li>

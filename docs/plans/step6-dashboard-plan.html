@@ -687,6 +687,47 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <li>예약 실행된 Nightly가 SauceDemo 알려진 결함 잡에서 실패하고 있다 (12-24~26 확인). 알려진 결함 2개는 예상대로 실패했고, 뒤의 비밀 값 검사가 UI만 있는 잡에서 검사할 파일을 찾지 못해 실패한다. 5-1에서 잡을 사이트별로 나눈 뒤 생긴 것으로 보인다 (추정). 그 결과 그 잡의 보관물이 올라가지 않는다. <strong>7절 3번보다 먼저 고쳐야 한다.</strong> 이 기획서의 범위 밖이므로 승인을 따로 받는다.</li>
 <li>2026-12-27 승인: 명세, 비밀 값 검사 수정, 12-21 결함 주입 판정 보관(<code>dashboard/mutation/</code>). 검사는 UI 알려진 결함 결과만 있는 상태를 로컬 가짜 사이트의 결과로 재현해, 수정 전 실패와 수정 후 통과를 확인했다. Actions에서는 아직 확인하지 않았다.</li>
 </ul>
+<h2>13. 구현 결과 (2026-12-27, 순서 3~4)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확인</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모으기 규칙 DASH-01~12, 15</td>
+<td>13개 통과</td>
+</tr>
+<tr>
+<td>화면 DASH-13, 14, 16</td>
+<td>9개 통과 (Linux 컨테이너, Chromium)</td>
+</tr>
+<tr>
+<td>규칙을 일부러 틀리게 바꿈 6가지</td>
+<td>모두 해당 케이스가 실패했다</td>
+</tr>
+<tr>
+<td>12-26 Nightly 보관물로 만든 값</td>
+<td>테스트 72, 정상 통과 58, 알려진 결함 14(결함 10), 검출 18, 주입 미확인 40. 5절 기준값과 같다</td>
+</tr>
+<tr>
+<td>같은 값의 <code>결과 없음</code></td>
+<td>2개 (CHK-11, ITEM-02). 12절의 비밀 값 검사 문제로 보관물이 없다</td>
+</tr>
+<tr>
+<td>게시 데이터의 비밀 값 검사</td>
+<td>통과</td>
+</tr>
+<tr>
+<td>기존 테스트 목록</td>
+<td>77건 그대로</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>화면을 직접 보다가 브라우저별 결과와 결함 표의 케이스가 <code>[object HTMLElement]</code>로 나오는 버그를 찾았다. 테스트가 그 영역을 보지 않아 통과했었다. DASH-13에 검사를 더해 실패를 확인한 뒤 고쳤다.</li>
+<li>남은 것: 5번(사람의 미리보기 확인), 6번(<code>pages.yml</code>, Pages 배포 방식 변경), 8번. <code>test:dashboard</code>는 아직 CI에 넣지 않았다.</li>
+</ul>
 </article>
 <footer>이 페이지는 <a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/plans/step6-dashboard-plan.md">docs/plans/step6-dashboard-plan.md</a>에서 생성했습니다.</footer>
 </main>

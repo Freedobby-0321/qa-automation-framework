@@ -1,5 +1,6 @@
 {
   "name": "saucedemo",
+  "dashboard": true,
   "ui": {
     "baseURL": "https://www.saucedemo.com",
     "testIdAttribute": "data-test",
