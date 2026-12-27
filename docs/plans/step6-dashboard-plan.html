@@ -26,7 +26,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </head>
 <body>
 <main>
-<nav><a href="../index.html">목차</a><a href="step1-login-test-plan.html">1단계 기획</a><a href="step2-shop-test-plan.html">2단계 기획</a><a href="step3-api-test-plan.html">3단계 기획</a><a href="step4-ci-readme-plan.html">4단계 기획</a><a href="step5-portability-plan.html">5단계 기획</a><a href="step6-dashboard-plan.html" aria-current="page">6단계 기획</a><a href="../onboarding/new-site.html">새 사이트 도입</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a><a href="../specs/auth.html">인증 명세</a><a href="../specs/booking.html">예약 명세</a></nav>
+<nav><a href="../index.html">목차</a><a href="step1-login-test-plan.html">1단계 기획</a><a href="step2-shop-test-plan.html">2단계 기획</a><a href="step3-api-test-plan.html">3단계 기획</a><a href="step4-ci-readme-plan.html">4단계 기획</a><a href="step5-portability-plan.html">5단계 기획</a><a href="step6-dashboard-plan.html" aria-current="page">6단계 기획</a><a href="../onboarding/new-site.html">새 사이트 도입</a><a href="../specs/dashboard.html">대시보드 명세</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a><a href="../specs/auth.html">인증 명세</a><a href="../specs/booking.html">예약 명세</a></nav>
 <article>
 <h1>6단계 테스트 기획서: QA 현황 대시보드</h1>
 <div class="tw"><table>
@@ -38,7 +38,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </thead>
 <tbody><tr>
 <td>버전 / 상태</td>
-<td>v0.1 / <strong>승인 대기</strong></td>
+<td>v0.1 / <strong>승인</strong> (D1=A, D2=A, D3=A, D4=A, 2026-12-27). 명세 승인 대기</td>
 </tr>
 <tr>
 <td>작성일</td>
@@ -643,7 +643,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </tbody></table></div>
 <p><strong>종료:</strong></p>
 <ul>
-<li><input disabled="" type="checkbox"> 기획서 승인 (D1~D4)</li>
+<li><input checked="" disabled="" type="checkbox"> 기획서 승인 (D1~D4)</li>
 <li><input disabled="" type="checkbox"> 명세 승인</li>
 <li><input disabled="" type="checkbox"> DASH-01~14 실행 결과 기록</li>
 <li><input disabled="" type="checkbox"> 게시된 화면의 숫자가 기준값과 같다</li>
@@ -680,6 +680,11 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <ul>
 <li>npm 패키지 추가 없음 (D2=A).</li>
 <li><code>pages.yml</code>에 GitHub 공식 Pages 배포 액션을 쓴다. 기존 워크플로처럼 커밋 해시로 고정한다.</li>
+</ul>
+<h2>12. 승인 뒤 확인한 것 (2026-12-27)</h2>
+<ul>
+<li><a href="../specs/dashboard.html">대시보드 명세</a>를 작성했다. 기획서와 다른 점은 명세의 &quot;불일치&quot; 절에 있다.</li>
+<li>예약 실행된 Nightly가 SauceDemo 알려진 결함 잡에서 실패하고 있다 (12-24~26 확인). 알려진 결함 2개는 예상대로 실패했고, 뒤의 비밀 값 검사가 UI만 있는 잡에서 검사할 파일을 찾지 못해 실패한다. 5-1에서 잡을 사이트별로 나눈 뒤 생긴 것으로 보인다 (추정). 그 결과 그 잡의 보관물이 올라가지 않는다. <strong>7절 3번보다 먼저 고쳐야 한다.</strong> 이 기획서의 범위 밖이므로 승인을 따로 받는다.</li>
 </ul>
 </article>
 <footer>이 페이지는 <a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/plans/step6-dashboard-plan.md">docs/plans/step6-dashboard-plan.md</a>에서 생성했습니다.</footer>

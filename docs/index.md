@@ -16,7 +16,7 @@ AI가 만들고, 코드가 실행하고, 사람이 승인하는 QA 자동화 포
 | 3 | API (Restful-Booker) | [3단계 기획](plans/step3-api-test-plan.md) | [인증](../sites/restful-booker/api/specs/auth.md), [예약](../sites/restful-booker/api/specs/booking.md) | 완료 |
 | 4 | GitHub Actions, 문서 | [4단계 기획](plans/step4-ci-readme-plan.md) | - | 완료 |
 | 5 | 다른 사이트에 적용 | [5단계 기획](plans/step5-portability-plan.md) | - | 5-1 완료, 5-2 승인 대기 |
-| 6 | QA 현황 대시보드 | [6단계 기획](plans/step6-dashboard-plan.md) | - | 승인 대기 |
+| 6 | QA 현황 대시보드 | [6단계 기획](plans/step6-dashboard-plan.md) | [대시보드](specs/dashboard.md) | 기획 승인, 명세 승인 대기 |
 
 > 5단계에서 폴더 구조가 바뀌어 `ui/`는 `sites/saucedemo/ui/`, `api/`는 `sites/restful-booker/api/`로 옮겼습니다. 1~4단계 기획서의 경로는 당시 기준 그대로 둡니다.
 

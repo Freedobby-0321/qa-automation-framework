@@ -16,6 +16,7 @@ const pages = [
   { source: 'docs/plans/step5-portability-plan.md', output: 'docs/plans/step5-portability-plan.html', nav: '5단계 기획' },
   { source: 'docs/plans/step6-dashboard-plan.md', output: 'docs/plans/step6-dashboard-plan.html', nav: '6단계 기획' },
   { source: 'docs/onboarding/new-site.md', output: 'docs/onboarding/new-site.html', nav: '새 사이트 도입' },
+  { source: 'docs/specs/dashboard.md', output: 'docs/specs/dashboard.html', nav: '대시보드 명세' },
   { source: 'sites/saucedemo/ui/specs/login.md', output: 'docs/specs/login.html', nav: '로그인 명세' },
   { source: 'sites/saucedemo/ui/specs/inventory.md', output: 'docs/specs/inventory.html', nav: '상품 명세' },
   { source: 'sites/saucedemo/ui/specs/cart.md', output: 'docs/specs/cart.html', nav: '장바구니 명세' },
