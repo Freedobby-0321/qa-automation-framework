@@ -1,9 +1,9 @@
-// 사이트를 골라 Playwright 프로젝트를 실행하는 얇은 래퍼 (5단계 기획서 4.2절).
+// 사이트를 골라 Playwright 프로젝트를 실행하는 얇은 래퍼.
 // 환경 변수 문법 없이 Windows PowerShell에서도 같은 명령으로 쓰기 위해 있다.
 //
 // 사용: node scripts/run-tests.mjs <작업> [--site=<이름>] [Playwright 인자...]
 //   npm run test:ui                         기본 UI 사이트(sites/defaults.json)
-//   npm run test:ui -- --site=toolshop      다른 사이트
+//   npm run test:ui -- --site=myshop        다른 사이트
 //   npm run test:ui -- --grep @P1           Playwright 인자는 그대로 넘긴다
 import { spawnSync } from 'node:child_process';
 import { pickSite, splitSiteArg } from './lib/sites.mjs';
@@ -21,7 +21,7 @@ const TASKS = {
   api: { kind: 'api', runs: [{ projects: () => ['api'] }] },
   'api-env': { kind: 'api', runs: [{ projects: () => ['api-env'] }] },
   'api-known-defects': { kind: 'api', runs: [{ projects: () => ['api-known-defects'] }] },
-  // 작업자 1명으로 한 번(실행 순서 의존 확인), 3번 반복 (3단계 기획서)
+  // 작업자 1명으로 한 번(실행 순서 의존 확인), 3번 반복
   'api-stability': {
     kind: 'api',
     runs: [{ projects: () => ['api'], args: ['--workers=1'] }, { projects: () => ['api'], args: ['--repeat-each=3'] }],

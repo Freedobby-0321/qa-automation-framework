@@ -9,7 +9,7 @@ description: 화면이나 API를 탐색해 추정 명세(specs/*.md)와 테스�
 
 ## 먼저 읽을 것
 
-1. `docs/qa-framework-plans.html`: 기대 결과의 기준
+1. 기대 결과의 기준 문서 (`docs/onboarding/new-site.md` 0절에서 정한 것)
 2. `docs/plans/`: 해당 단계의 승인된 기획서. 없으면 기획서부터 쓰고 승인을 받는다.
 
 ## 탐색

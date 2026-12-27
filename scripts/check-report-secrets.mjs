@@ -1,7 +1,7 @@
-// CI에 올리기 전에 API 실행 결과에 토큰과 비밀번호가 남았는지 확인한다 (4단계 기획 4.4).
+// CI에 올리기 전에 API 실행 결과에 토큰과 비밀번호가 남았는지 확인한다.
 // 찾으면 파일 이름과 패턴 이름만 출력한다. 값은 출력하지 않는다.
 //
-// 공통 패턴에 사이트별 패턴(site.json의 secretPatterns)과 비밀번호를 더한다 (5단계 기획서 4.4절).
+// 공통 패턴에 사이트별 패턴(site.json의 secretPatterns)과 비밀번호를 더한다.
 // 비밀번호는 site.json의 credentials.passwordEnv가 가리키는 환경 변수와 publicDemoFile의 값이다.
 //
 // 사용: npm run check:secrets  (또는 node scripts/check-report-secrets.mjs <파일 또는 폴더>...)

@@ -26,73 +26,10 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </head>
 <body>
 <main>
-<nav><a href="index.html" aria-current="page">목차</a><a href="plans/step1-login-test-plan.html">1단계 기획</a><a href="plans/step2-shop-test-plan.html">2단계 기획</a><a href="plans/step3-api-test-plan.html">3단계 기획</a><a href="plans/step4-ci-readme-plan.html">4단계 기획</a><a href="plans/step5-portability-plan.html">5단계 기획</a><a href="plans/step6-dashboard-plan.html">6단계 기획</a><a href="onboarding/new-site.html">새 사이트 도입</a><a href="specs/dashboard.html">대시보드 명세</a><a href="specs/login.html">로그인 명세</a><a href="specs/inventory.html">상품 명세</a><a href="specs/cart.html">장바구니 명세</a><a href="specs/checkout.html">주문 명세</a><a href="specs/auth.html">인증 명세</a><a href="specs/booking.html">예약 명세</a></nav>
+<nav><a href="index.html" aria-current="page">목차</a><a href="onboarding/new-site.html">새 사이트 도입</a><a href="specs/dashboard.html">대시보드 명세</a></nav>
 <article>
 <h1>QA 자동화 프레임워크 문서</h1>
-<p>AI가 만들고, 코드가 실행하고, 사람이 승인하는 QA 자동화 포트폴리오 프로젝트의 기획서와 명세서입니다.
-저장소: <a href="https://github.com/Freedobby-0321/qa-automation-framework">GitHub</a></p>
-<h2>작업 흐름</h2>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="AI 작업 흐름과 사람 승인 지점">
-<title>AI 작업 흐름과 사람 승인 지점</title>
-<style>
-.d-bg{fill:#ffffff;stroke:#dfe3ea}
-.d-plain{fill:#f7f8fa;stroke:#5b6676}
-.d-ai{fill:#e8f1ff;stroke:#3569b5}
-.d-human{fill:#fff2df;stroke:#a86400}
-.d-code{fill:#e6f4ef;stroke:#1f6f5f}
-.d-bad{fill:#fdeaea;stroke:#b3261e}
-.d-text{fill:#1b2330;font:12px system-ui,sans-serif}
-.d-title{font-weight:700;font-size:13px}
-.d-small{fill:#5b6676;font:11.5px system-ui,sans-serif}
-.d-badtext{fill:#b3261e;font:11.5px system-ui,sans-serif}
-.d-line{stroke:#5b6676;stroke-width:1.4;fill:none}
-.d-badline{stroke:#b3261e;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
-.d-head{fill:#5b6676}
-.d-badhead{fill:#b3261e}
-@media (prefers-color-scheme:dark){
-.d-bg{fill:#1a2029;stroke:#2c3441}
-.d-plain{fill:#232b36;stroke:#9aa5b5}
-.d-ai{fill:#1d2c46;stroke:#7aa7ec}
-.d-human{fill:#3a2d17;stroke:#e0a449}
-.d-code{fill:#17342e;stroke:#6fcdb8}
-.d-bad{fill:#3d1f1e;stroke:#f08c86}
-.d-text{fill:#e7ebf1}
-.d-small{fill:#9aa5b5}
-.d-badtext{fill:#f08c86}
-.d-line{stroke:#9aa5b5}
-.d-badline{stroke:#f08c86}
-.d-head{fill:#9aa5b5}
-.d-badhead{fill:#f08c86}
-}</style>
-<defs><marker id="workflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-head"/></marker><marker id="workflow-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-badhead"/></marker></defs>
-<rect x="0.5" y="0.5" width="759" height="299" rx="10" class="d-bg"/>
-<rect x="12" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="76" y="55.5" class="d-text d-title" text-anchor="middle">테스트 기획서</text><text x="76" y="72.5" class="d-text" text-anchor="middle">AI 작성</text>
-<rect x="162" y="30" width="128" height="60" rx="8" class="d-human"/><text x="226" y="55.5" class="d-text d-title" text-anchor="middle">G0 기획 승인</text><text x="226" y="72.5" class="d-text" text-anchor="middle">사람</text>
-<rect x="312" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="376" y="55.5" class="d-text d-title" text-anchor="middle">탐색</text><text x="376" y="72.5" class="d-text" text-anchor="middle">로그인은 사람</text>
-<rect x="462" y="30" width="128" height="60" rx="8" class="d-ai"/><text x="526" y="55.5" class="d-text d-title" text-anchor="middle">추정 명세</text><text x="526" y="72.5" class="d-text" text-anchor="middle">AI 작성</text>
-<rect x="612" y="30" width="128" height="60" rx="8" class="d-human"/><text x="676" y="55.5" class="d-text d-title" text-anchor="middle">G1 명세 승인</text><text x="676" y="72.5" class="d-text" text-anchor="middle">사람</text>
-<path d="M140 60H160" class="d-line" marker-end="url(#workflow-arrow)"/>
-<path d="M290 60H310" class="d-line" marker-end="url(#workflow-arrow)"/>
-<path d="M440 60H460" class="d-line" marker-end="url(#workflow-arrow)"/>
-<path d="M590 60H610" class="d-line" marker-end="url(#workflow-arrow)"/>
-<path d="M676 90V148" class="d-line" marker-end="url(#workflow-arrow)"/>
-<rect x="612" y="150" width="128" height="60" rx="8" class="d-ai"/><text x="676" y="175.5" class="d-text d-title" text-anchor="middle">테스트 생성</text><text x="676" y="192.5" class="d-text" text-anchor="middle">AI 작성</text>
-<rect x="462" y="150" width="128" height="60" rx="8" class="d-code"/><text x="526" y="175.5" class="d-text d-title" text-anchor="middle">실행</text><text x="526" y="192.5" class="d-text" text-anchor="middle">코드 (AI 불필요)</text>
-<rect x="312" y="150" width="128" height="60" rx="8" class="d-ai"/><text x="376" y="175.5" class="d-text d-title" text-anchor="middle">실패 분석</text><text x="376" y="192.5" class="d-text" text-anchor="middle">AI</text>
-<rect x="162" y="150" width="128" height="60" rx="8" class="d-human"/><text x="226" y="175.5" class="d-text d-title" text-anchor="middle">G2 결과 확인</text><text x="226" y="192.5" class="d-text" text-anchor="middle">사람</text>
-<path d="M612 180H592" class="d-line" marker-end="url(#workflow-arrow)"/>
-<path d="M462 180H442" class="d-line" marker-end="url(#workflow-arrow)"/>
-<path d="M312 180H292" class="d-line" marker-end="url(#workflow-arrow)"/>
-<path d="M376 210V236H676V212" class="d-line" marker-end="url(#workflow-arrow)"/>
-<text x="526" y="252" class="d-small" text-anchor="middle">테스트 코드 오류면 고치고 다시 실행</text>
-<rect x="14" y="270" width="14" height="14" rx="3" class="d-ai"/>
-<text x="34" y="281" class="d-small" text-anchor="start">AI</text>
-<rect x="70" y="270" width="14" height="14" rx="3" class="d-human"/>
-<text x="90" y="281" class="d-small" text-anchor="start">사람</text>
-<rect x="140" y="270" width="14" height="14" rx="3" class="d-code"/>
-<text x="160" y="281" class="d-small" text-anchor="start">코드</text>
-</svg>
-<figcaption>AI 작업 흐름과 사람 승인 지점</figcaption></figure>
+<p>AI가 만들고, 코드가 실행하고, 사람이 승인하는 QA 자동화 문서입니다.</p>
 <h2>진행 상황</h2>
 <div class="tw"><table>
 <thead>
@@ -104,87 +41,17 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <th>상태</th>
 </tr>
 </thead>
-<tbody><tr>
-<td>1</td>
-<td>프레임워크 뼈대, 로그인</td>
-<td><a href="plans/step1-login-test-plan.html">1단계 기획</a></td>
-<td><a href="specs/login.html">로그인</a></td>
-<td>완료</td>
-</tr>
-<tr>
-<td>2</td>
-<td>상품·장바구니·주문·호환</td>
-<td><a href="plans/step2-shop-test-plan.html">2단계 기획</a></td>
-<td><a href="specs/inventory.html">상품</a>, <a href="specs/cart.html">장바구니</a>, <a href="specs/checkout.html">주문</a></td>
-<td>완료</td>
-</tr>
-<tr>
-<td>3</td>
-<td>API (Restful-Booker)</td>
-<td><a href="plans/step3-api-test-plan.html">3단계 기획</a></td>
-<td><a href="specs/auth.html">인증</a>, <a href="specs/booking.html">예약</a></td>
-<td>완료</td>
-</tr>
-<tr>
-<td>4</td>
-<td>GitHub Actions, 문서</td>
-<td><a href="plans/step4-ci-readme-plan.html">4단계 기획</a></td>
-<td>-</td>
-<td>완료</td>
-</tr>
-<tr>
-<td>5</td>
-<td>다른 사이트에 적용</td>
-<td><a href="plans/step5-portability-plan.html">5단계 기획</a></td>
-<td>-</td>
-<td>5-1 완료, 5-2 승인 대기</td>
-</tr>
-<tr>
-<td>6</td>
-<td>QA 현황 대시보드</td>
-<td><a href="plans/step6-dashboard-plan.html">6단계 기획</a></td>
-<td><a href="specs/dashboard.html">대시보드</a></td>
-<td>명세 승인, 구현 중</td>
-</tr>
-</tbody></table></div>
-<blockquote>
-<p>5단계에서 폴더 구조가 바뀌어 <code>ui/</code>는 <code>sites/saucedemo/ui/</code>, <code>api/</code>는 <code>sites/restful-booker/api/</code>로 옮겼습니다. 1~4단계 기획서의 경로는 당시 기준 그대로 둡니다.</p>
-</blockquote>
-<h2>UI 결과 (2026-12-14, Windows 로컬 실행)</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>결과</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>자동화</td>
-<td>P1·P2 33건 (P1 16건, P2 17건)</td>
-</tr>
-<tr>
-<td>전체 실행</td>
-<td>35건 통과 (환경 점검·로그인 준비 포함)</td>
-</tr>
-<tr>
-<td>알려진 결함</td>
-<td>2건 (CHK-11, ITEM-02)</td>
-</tr>
-<tr>
-<td>결함 주입</td>
-<td>판정 10건 모두 검출</td>
-</tr>
-</tbody></table></div>
-<h2>그 밖의 문서</h2>
+</table></div>
+<h2>문서</h2>
 <ul>
 <li><a href="onboarding/new-site.html">새 사이트 도입 절차</a>: 체크리스트와 <code>npm run site:new</code></li>
-<li>기획서·명세서 템플릿: <a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/plans/_template.md">기획서</a>, <a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/specs/_template.md">명세서</a></li>
-<li><a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/defects.md">결함 기록</a></li>
-<li><a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/ai-review-log.md">AI 검토 기록</a></li>
-<li><a href="qa-framework-plans.html">기준 기획서 (UI, API, FE/BE)</a></li>
+<li>템플릿: <a href="plans/_template.md">기획서</a>, <a href="specs/_template.md">명세서</a></li>
+<li><a href="defects.md">결함 기록</a></li>
+<li><a href="ai-review-log.md">AI 검토 기록</a></li>
+<li><a href="specs/dashboard.html">대시보드 명세</a></li>
 </ul>
 </article>
-<footer>이 페이지는 <a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/index.md">docs/index.md</a>에서 생성했습니다.</footer>
+<footer>이 페이지는 docs/index.md에서 생성했습니다.</footer>
 </main>
 </body>
 </html>

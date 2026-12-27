@@ -38,6 +38,7 @@ export function splitSiteArg(argv) {
 export function pickSite(kind, name) {
   const sites = loadSites();
   const wanted = name ?? readJson(join(SITES_DIR, 'defaults.json'))[kind];
+  if (!wanted) throw new Error(`기본 ${kind} 사이트가 없다. npm run site:new로 만들거나 --site=<이름>을 준다`);
   const site = sites.find((candidate) => candidate.name === wanted);
   if (!site) {
     throw new Error(`사이트 '${wanted}'가 없다. 있는 사이트: ${sites.map((s) => s.name).join(', ')}`);
@@ -49,4 +50,10 @@ export function pickSite(kind, name) {
 /** 알려진 결함 실행의 결과 파일 접미사. playwright.config.ts의 suffix와 같은 규칙이다. */
 export function knownDefectsSuffix(site, kind) {
   return `-${site.name}-${kind}-known-defects`;
+}
+
+/** sites/defaults.json에 기본 사이트가 적힌 종류 */
+export function defaultKinds() {
+  const defaults = readJson(join(SITES_DIR, 'defaults.json'));
+  return ['ui', 'api'].filter((kind) => defaults[kind]);
 }

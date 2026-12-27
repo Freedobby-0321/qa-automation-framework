@@ -26,7 +26,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 </head>
 <body>
 <main>
-<nav><a href="../index.html">목차</a><a href="../plans/step1-login-test-plan.html">1단계 기획</a><a href="../plans/step2-shop-test-plan.html">2단계 기획</a><a href="../plans/step3-api-test-plan.html">3단계 기획</a><a href="../plans/step4-ci-readme-plan.html">4단계 기획</a><a href="../plans/step5-portability-plan.html">5단계 기획</a><a href="../plans/step6-dashboard-plan.html">6단계 기획</a><a href="new-site.html" aria-current="page">새 사이트 도입</a><a href="../specs/dashboard.html">대시보드 명세</a><a href="../specs/login.html">로그인 명세</a><a href="../specs/inventory.html">상품 명세</a><a href="../specs/cart.html">장바구니 명세</a><a href="../specs/checkout.html">주문 명세</a><a href="../specs/auth.html">인증 명세</a><a href="../specs/booking.html">예약 명세</a></nav>
+<nav><a href="../index.html">목차</a><a href="new-site.html" aria-current="page">새 사이트 도입</a><a href="../specs/dashboard.html">대시보드 명세</a></nav>
 <article>
 <h1>새 사이트 도입 절차</h1>
 <p>새 사이트를 이 프레임워크에 붙일 때 따르는 체크리스트입니다. 설정, 실행, CI, 확인 스크립트의 반복 작업은 줄였지만 <strong>선택자, 기대 결과, 스키마는 사이트마다 새로 씁니다.</strong> 어떤 사이트든 자동으로 테스트를 만들어 주는 도구가 아닙니다.</p>
@@ -99,6 +99,14 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <td><code>secretPatterns</code></td>
 <td>결과에 남으면 안 되는 값의 정규식 (토큰 형식 등). 공통 패턴은 이미 있다</td>
 </tr>
+<tr>
+<td><code>ci</code></td>
+<td><code>true</code>면 GitHub Actions가 돌린다 (6절)</td>
+</tr>
+<tr>
+<td><code>dashboard</code></td>
+<td><code>true</code>면 QA 현황 대시보드에 올라간다. <strong>게시되면 누구나 본다</strong></td>
+</tr>
 </tbody></table></div>
 <h2>2. 기획서</h2>
 <p><code>docs/plans/_template.md</code>를 복사해 단계 기획서를 쓰고 <strong>승인받는다.</strong> 승인 전에는 코드를 쓰지 않는다.</p>
@@ -130,10 +138,11 @@ npm run test:api -- --site=&lt;이름&gt;
 <h2>6. CI에 넣기</h2>
 <ul>
 <li>처음에는 <strong>수동 실행만</strong> 한다. 안정성과 요청량을 확인한 뒤에 합류한다.</li>
-<li>합류는 <code>.github/workflows/*.yml</code>의 <code>matrix</code>에서 사이트 목록에 이름을 한 줄 더하는 일이다.</li>
-<li>저장소 비밀 값은 비밀번호가 필요한 사이트에만 쓰고, 포크에서 온 PR에는 전달되지 않는다.</li>
+<li>합류는 <code>site.json</code>의 <code>&quot;ci&quot;: true</code>다. 워크플로는 고치지 않는다.</li>
+<li>비밀번호가 필요한 사이트만 저장소 Secrets를 만들고 워크플로의 테스트 단계에 <code>env:</code>로 넘긴다. 포크에서 온 PR에는 전달되지 않는다.</li>
+<li>테스트가 만든 데이터는 테스트 끝에 지우는 코드를 fixture에 넣는다.</li>
 </ul>
-<p>QA 현황 대시보드에 올리려면 <code>site.json</code>에 <code>&quot;dashboard&quot;: true</code>를 더한다. <strong>저장소와 Pages가 공개이면 케이스 제목, 결함 내용이 누구에게나 보인다.</strong> 공개해도 되는 사이트에만 켠다. 알려진 결함은 <code>docs/defects.md</code> 표의 <code>사이트</code>, <code>케이스</code> 열에 같은 ID로 적어야 대시보드가 만들어진다.</p>
+<p>QA 현황 대시보드에 올리려면 <code>&quot;dashboard&quot;: true</code>를 더한다. 알려진 결함은 <code>docs/defects.md</code> 표의 <code>사이트</code>, <code>케이스</code> 열에 같은 ID로 적어야 대시보드가 만들어진다.</p>
 <h2>7. 끝내기 전</h2>
 <ul>
 <li><input disabled="" type="checkbox"> 기획서와 명세가 승인됐다</li>
@@ -141,10 +150,10 @@ npm run test:api -- --site=&lt;이름&gt;
 <li><input disabled="" type="checkbox"> 알려진 결함이 <code>docs/defects.md</code>에 재현 절차와 함께 있다</li>
 <li><input disabled="" type="checkbox"> 결과에 토큰·비밀번호가 남지 않는다 (<code>npm run check:secrets</code>)</li>
 <li><input disabled="" type="checkbox"> <code>docs/ai-review-log.md</code>에 AI 결과의 수용·반려가 기록됐다</li>
-<li><input disabled="" type="checkbox"> 새 사이트를 붙이며 <code>sites/&lt;이름&gt;/</code> 밖의 파일을 고쳤다면 그 횟수와 이유를 기획서에 기록했다 (0이 아니면 일반화가 덜 된 곳이다)</li>
+<li><input disabled="" type="checkbox"> 테스트가 만든 데이터가 서버에 남지 않는다</li>
 </ul>
 </article>
-<footer>이 페이지는 <a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/onboarding/new-site.md">docs/onboarding/new-site.md</a>에서 생성했습니다.</footer>
+<footer>이 페이지는 docs/onboarding/new-site.md에서 생성했습니다.</footer>
 </main>
 </body>
 </html>

@@ -1,6 +1,6 @@
 // 결함을 주입했을 때 해당 테스트가 실패하는지 확인한다. 사람이 실행한다.
 // 실행기와 판정표는 공통이고, 규칙(defects.json)과 주입 방식(UI: inject.ts, API: proxy.mjs)은 사이트 폴더에 있다
-// (5단계 기획서 4.7절).
+//.
 //
 // 사용: npm run test:defects        기본 UI 사이트
 //       npm run test:api:defects    기본 API 사이트

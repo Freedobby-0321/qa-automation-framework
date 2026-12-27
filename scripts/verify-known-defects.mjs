@@ -1,4 +1,4 @@
-// 알려진 결함이 "여전히 실패하는지" 확인한다 (4단계 기획 D2=A, 5단계 기획서 4.3절).
+// 알려진 결함이 "여전히 실패하는지" 확인한다.
 // 어떤 테스트가 알려진 결함인지는 코드의 숫자가 아니라 @known-defect 태그로 정한다:
 // 알려진 결함 프로젝트의 목록(--list)을 구하고, 실행 결과가 그 목록과 정확히 같고 전부 실패여야 통과한다.
 // 하나라도 통과하면 결함이 고쳐졌거나 케이스에 문제가 생긴 것이므로 실패시킨다.
@@ -6,10 +6,10 @@
 //
 // 사용: npm run test:known-defects; npm run test:api:known-defects; npm run verify:known-defects
 //   npm run verify:known-defects                      기본 사이트(sites/defaults.json)의 UI와 API
-//   npm run verify:known-defects -- --site=toolshop   그 사이트가 가진 UI·API 모두
+//   npm run verify:known-defects -- --site=myshop   그 사이트가 가진 UI·API 모두
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { knownDefectsSuffix, loadSites, pickSite, splitSiteArg } from './lib/sites.mjs';
+import { defaultKinds, knownDefectsSuffix, loadSites, pickSite, splitSiteArg } from './lib/sites.mjs';
 
 const cli = 'node_modules/@playwright/test/cli.js';
 
@@ -20,7 +20,9 @@ function runsToCheck(siteName) {
     if (!site) throw new Error(`사이트 '${siteName}'가 없다`);
     return ['ui', 'api'].filter((kind) => site[kind]).map((kind) => ({ site, kind }));
   }
-  return ['ui', 'api'].map((kind) => ({ site: pickSite(kind), kind }));
+  const kinds = defaultKinds();
+  if (kinds.length === 0) throw new Error('기본 사이트가 없다. --site=<이름>을 준다');
+  return kinds.map((kind) => ({ site: pickSite(kind), kind }));
 }
 
 function collect(suite, tests = []) {

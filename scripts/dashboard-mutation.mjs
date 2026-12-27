@@ -1,4 +1,4 @@
-// 결함 주입 판정을 대시보드 기록으로 옮긴다 (6단계 기획 D3=A). 옮긴 파일은 사람이 커밋한다.
+// 결함 주입 판정을 대시보드 기록으로 옮긴다. 옮긴 파일은 사람이 커밋한다.
 //
 // 사용: npm run dashboard:mutation -- --site=<이름> --kind=<ui|api>
 //   [--from=<판정 파일>]     기본: reports/defect-check-<이름>-<종류>.json

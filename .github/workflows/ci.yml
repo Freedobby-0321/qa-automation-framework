@@ -1,5 +1,5 @@
-# PR마다: 정적 검사 → UI P1 스모크(Chromium)와 API 전체 (기획서 4.1절)
-# 공개 데모 사이트에 로그인하므로 첫 실행은 사람이 "Run workflow"로 시작한다.
+# PR마다: 정적 검사 → UI P1 스모크(Chromium)와 API 전체
+# 로그인하는 사이트의 첫 실행은 사람이 "Run workflow"로 시작한다.
 name: CI
 
 on:
@@ -15,8 +15,22 @@ concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# 사이트를 더하려면 matrix의 목록에 이름을 한 줄 더한다 (5단계 기획서 4.5절). 새 사이트는 안정성을 확인할 때까지 수동 실행만 한다 (D4=A).
+# 돌릴 사이트는 sites/<이름>/site.json의 "ci": true로 고른다. 안정성을 확인한 뒤에 켠다.
 jobs:
+  sites:
+    name: 돌릴 사이트 찾기
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ui: ${{ steps.list.outputs.ui }}
+      api: ${{ steps.list.outputs.api }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: list
+        run: node scripts/ci-sites.mjs
+
   static:
     name: 정적 검사
     runs-on: ubuntu-latest
@@ -31,13 +45,14 @@ jobs:
 
   ui-smoke:
     name: UI P1 스모크 (${{ matrix.site }}, Chromium)
-    needs: static
+    needs: [static, sites]
+    if: needs.sites.outputs.ui != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        site: [saucedemo]
+        site: ${{ fromJSON(needs.sites.outputs.ui) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,13 +82,14 @@ jobs:
 
   api:
     name: API 전체 (${{ matrix.site }})
-    needs: static
+    needs: [static, sites]
+    if: needs.sites.outputs.api != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        site: [restful-booker]
+        site: ${{ fromJSON(needs.sites.outputs.api) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

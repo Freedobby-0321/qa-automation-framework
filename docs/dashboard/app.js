@@ -1,7 +1,6 @@
 // QA 현황 대시보드 (docs/specs/dashboard.md 6절). data.json만 읽는 읽기 전용 화면이다.
 // 데이터는 textContent로만 넣는다.
 
-const REPO = 'https://github.com/Freedobby-0321/qa-automation-framework';
 const app = document.getElementById('app');
 
 const TONE = {
@@ -43,6 +42,8 @@ const badge = (text) => (text ? h('span', { class: 'v', 'data-tone': TONE[text] 
 const external = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
 /** 실행 주소는 GitHub 주소만 링크로 만든다 */
 const runLink = (url, text) => (url?.startsWith('https://github.com/') ? external(url, text) : null);
+/** 저장소의 파일 링크. 저장소 주소가 없으면 글자만 보인다 */
+const source = (path, text) => (data.repo?.startsWith('https://') ? external(`${data.repo}/blob/main/${path}`, text) : text);
 const card = (title, ...children) => h('section', { class: 'card' }, h('h2', {}, title), ...children);
 const heading = (title, sub) => h('div', {}, h('h1', {}, title), sub ? h('p', { class: 'sub' }, ...[sub].flat()) : null);
 const table = (heads, rows) =>
@@ -52,6 +53,7 @@ const when = (iso) => (iso ? new Date(iso).toLocaleString('ko-KR') : '기록 없
 
 /** 위에서부터 처음 맞는 것 하나 (명세 6절) */
 function banner() {
+  if (data.cases.length === 0) return ['warn', '표시할 테스트가 없습니다. 사이트의 site.json에서 dashboard를 true로 바꾸세요', null];
   const count = (...verdicts) => data.cases.filter((c) => verdicts.includes(c.verdict)).length;
   if (count('새 실패')) return ['bad', `새 실패 ${count('새 실패')}건`, 'new'];
   if (data.runs.some((r) => r.env === '실패')) return ['bad', '환경 점검이 실패해 일부 테스트가 실행되지 않았습니다', 'missing'];
@@ -172,8 +174,8 @@ function detail(index) {
 
   const right = card('추적 정보',
     h('dl', {},
-      item('명세', c.spec ? [external(`${REPO}/blob/main/${c.spec.path}`, c.spec.path.split('/').at(-1)), ` · ${c.spec.status}`] : '명세 없음'),
-      item('테스트 코드', c.file ? external(`${REPO}/blob/main/${c.file}`, c.file.split('/').at(-1)) : '없음'),
+      item('명세', c.spec ? [source(c.spec.path, c.spec.path.split('/').at(-1)), ` · ${c.spec.status}`] : '명세 없음'),
+      item('테스트 코드', c.file ? source(c.file, c.file.split('/').at(-1)) : '없음'),
       item('최근 결과', badge(c.verdict)),
       item('결함', defects.map((d) => `${d.id} · ${d.severity} (AI 제안)`).join(', ') || '–'),
       item('결함 주입', badge(c.mutation), c.mutationRaw && c.mutationRaw !== c.mutation ? ` (${c.mutationRaw})` : ''),
@@ -199,7 +201,7 @@ function defects() {
       h('td', {}, d.severity),
       h('td', {}, d.state)));
   return [
-    heading(`알려진 결함 ${data.defects.length}건`, ['심각도는 AI 제안이며 사람이 확정합니다. ', external(`${REPO}/blob/main/docs/defects.md`, '결함 기록 원문')]),
+    heading(`알려진 결함 ${data.defects.length}건`, ['심각도는 AI 제안이며 사람이 확정합니다. ', source('docs/defects.md', '결함 기록 원문')]),
     table(['ID', '사이트', '케이스', '제목', '심각도 (제안)', '상태'], rows),
   ];
 }

@@ -8,7 +8,7 @@ type Project = NonNullable<PlaywrightTestConfig['projects']>[number];
 const envFile = join(__dirname, '.env');
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-/** sites/<이름>/site.json (5단계 기획서 4.1절) */
+/** sites/<이름>/site.json */
 interface SiteConfig {
   name: string;
   ui: {
@@ -23,7 +23,7 @@ interface SiteConfig {
 }
 
 // 사이트를 더하려면 sites/<이름>/site.json을 만든다. 이 파일은 고치지 않는다.
-// 프로젝트 이름은 <사이트>/<이름>이다 (예: saucedemo/ui-chromium)
+// 프로젝트 이름은 <사이트>/<이름>이다 (예: myshop/ui-chromium)
 function loadSites(): SiteConfig[] {
   const root = join(__dirname, 'sites');
   return readdirSync(root, { withFileTypes: true })
@@ -50,7 +50,7 @@ const suffix = process.env.RESULT_SUFFIX ?? '';
 
 const KNOWN_DEFECT = /@known-defect/;
 
-// 같은 앱의 다른 주소는 환경 변수로 교체한다 (기준 문서 2절 "재사용").
+// 같은 앱의 다른 주소는 환경 변수로 교체한다.
 // 한 번에 한 사이트를 고르는 실행이 기본이므로 환경 변수는 모든 사이트에 같은 이름을 쓴다.
 function uiProjects(site: SiteConfig): Project[] {
   const ui = site.ui;
@@ -90,7 +90,7 @@ function uiProjects(site: SiteConfig): Project[] {
     },
   ];
   if (ui.crossBrowserGrep) {
-    // NF-01: 다른 브라우저는 주문 완료만 확인한다
+    // 다른 브라우저는 태그가 붙은 테스트만 확인한다
     const grep = new RegExp(ui.crossBrowserGrep);
     projects.push(
       {
@@ -119,7 +119,7 @@ function uiProjects(site: SiteConfig): Project[] {
     });
   }
   projects.push({
-    // 알려진 결함. 실패가 그대로 보이며, 본 실행과 따로 돌린다 (기획서 D1=B)
+    // 알려진 결함. 실패가 그대로 보이며, 본 실행과 따로 돌린다
     name: name('ui-known-defects'),
     testDir: `${dir}/tests`,
     testIgnore: mobileSpec,
@@ -131,7 +131,7 @@ function uiProjects(site: SiteConfig): Project[] {
 }
 
 // trace에는 토큰과 비밀번호가 원문으로 남으므로 API에서는 끈다.
-// 대신 가린 요청·응답 기록을 리포트에 첨부한다 (3단계 기획 D3)
+// 대신 가린 요청·응답 기록을 리포트에 첨부한다
 function apiProjects(site: SiteConfig): Project[] {
   if (!site.api) return [];
   const dir = `./sites/${site.name}/api`;
@@ -162,6 +162,8 @@ function apiProjects(site: SiteConfig): Project[] {
 }
 
 export default defineConfig({
+  // 사이트가 하나도 없을 때 scripts/의 테스트를 대신 줍지 않게 한다
+  testDir: './sites',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   // 공개 사이트 부하를 줄이고, 간헐 실패가 재시도에 가려지지 않게 한다

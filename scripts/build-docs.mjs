@@ -1,31 +1,34 @@
 // Markdown 원본으로 HTML 문서를 만든다: npm run docs:build
-// 원본은 .md이며, 생성된 .html과 docs/diagrams/*.svg는 직접 고치지 않는다.
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+// 원본은 .md이며, 생성된 .html은 직접 고치지 않는다.
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 import { marked } from 'marked';
-import { diagrams } from './diagrams.mjs';
+import { repoUrl } from './lib/repo.mjs';
 
-const REPO = 'https://github.com/Freedobby-0321/qa-automation-framework';
+const REPO = repoUrl();
 
+/** 폴더의 .md 파일 (_로 시작하는 템플릿 제외) */
+const markdownIn = (dir) =>
+  existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md') && !f.startsWith('_')).sort() : [];
+const page = (source, output, nav) => ({ source, output, nav });
+
+// 기획서는 docs/plans/, 명세는 sites/<사이트>/<ui|api>/specs/에 두면 목록을 고치지 않아도 된다
 const pages = [
-  { source: 'docs/index.md', output: 'docs/index.html', nav: '목차' },
-  { source: 'docs/plans/step1-login-test-plan.md', output: 'docs/plans/step1-login-test-plan.html', nav: '1단계 기획' },
-  { source: 'docs/plans/step2-shop-test-plan.md', output: 'docs/plans/step2-shop-test-plan.html', nav: '2단계 기획' },
-  { source: 'docs/plans/step3-api-test-plan.md', output: 'docs/plans/step3-api-test-plan.html', nav: '3단계 기획' },
-  { source: 'docs/plans/step4-ci-readme-plan.md', output: 'docs/plans/step4-ci-readme-plan.html', nav: '4단계 기획' },
-  { source: 'docs/plans/step5-portability-plan.md', output: 'docs/plans/step5-portability-plan.html', nav: '5단계 기획' },
-  { source: 'docs/plans/step6-dashboard-plan.md', output: 'docs/plans/step6-dashboard-plan.html', nav: '6단계 기획' },
-  { source: 'docs/onboarding/new-site.md', output: 'docs/onboarding/new-site.html', nav: '새 사이트 도입' },
-  { source: 'docs/specs/dashboard.md', output: 'docs/specs/dashboard.html', nav: '대시보드 명세' },
-  { source: 'sites/saucedemo/ui/specs/login.md', output: 'docs/specs/login.html', nav: '로그인 명세' },
-  { source: 'sites/saucedemo/ui/specs/inventory.md', output: 'docs/specs/inventory.html', nav: '상품 명세' },
-  { source: 'sites/saucedemo/ui/specs/cart.md', output: 'docs/specs/cart.html', nav: '장바구니 명세' },
-  { source: 'sites/saucedemo/ui/specs/checkout.md', output: 'docs/specs/checkout.html', nav: '주문 명세' },
-  { source: 'sites/restful-booker/api/specs/auth.md', output: 'docs/specs/auth.html', nav: '인증 명세' },
-  { source: 'sites/restful-booker/api/specs/booking.md', output: 'docs/specs/booking.html', nav: '예약 명세' },
+  page('docs/index.md', 'docs/index.html', '목차'),
+  ...markdownIn('docs/plans').map((f) => page(`docs/plans/${f}`, `docs/plans/${f.replace(/md$/, 'html')}`, f.slice(0, -3))),
+  page('docs/onboarding/new-site.md', 'docs/onboarding/new-site.html', '새 사이트 도입'),
+  page('docs/specs/dashboard.md', 'docs/specs/dashboard.html', '대시보드 명세'),
+  ...readdirSync('sites', { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap(({ name: site }) =>
+      ['ui', 'api'].flatMap((kind) =>
+        markdownIn(`sites/${site}/${kind}/specs`).map((f) =>
+          page(`sites/${site}/${kind}/specs/${f}`, `docs/specs/${site}-${kind}-${f.replace(/md$/, 'html')}`, `${site} ${f.slice(0, -3)}`),
+        ),
+      ),
+    ),
 ];
 
-// 화면 색은 기준 기획서(docs/qa-framework-plans.html)를 따른다
 const CSS = `
 :root{--bg:#f7f8fa;--card:#fff;--ink:#1b2330;--sub:#5b6676;--line:#dfe3ea;--acc:#1f6f5f}
 @media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e7ebf1;--sub:#9aa5b5;--line:#2c3441;--acc:#6fcdb8}}
@@ -60,6 +63,7 @@ function rewriteLink(href, page) {
   if (target.startsWith('docs/') && /\.(html|png|svg)$/.test(target)) {
     return posix.relative(from, target);
   }
+  if (!REPO) return href;
   return `${REPO}/${statSync(target).isDirectory() ? 'tree' : 'blob'}/main/${target}`;
 }
 
@@ -99,7 +103,7 @@ function render(page) {
 <nav>${nav}</nav>
 <article>
 ${body}</article>
-<footer>이 페이지는 <a href="${REPO}/blob/main/${page.source}">${page.source}</a>에서 생성했습니다.</footer>
+<footer>이 페이지는 ${REPO ? `<a href="${REPO}/blob/main/${page.source}">${page.source}</a>` : page.source}에서 생성했습니다.</footer>
 </main>
 </body>
 </html>
@@ -111,13 +115,10 @@ const write = (file, content) => {
   writeFileSync(file, content);
 };
 
-for (const [name, content] of Object.entries(diagrams)) {
-  write(`docs/diagrams/${name}.svg`, content);
-}
 for (const page of pages) {
   write(page.output, render(page));
 }
 // GitHub Pages가 파일을 가공하지 않고 그대로 내보내게 한다
 write('docs/.nojekyll', '');
 
-console.log(`그림 ${Object.keys(diagrams).length}개, 문서 ${pages.length}개 생성`);
+console.log(`문서 ${pages.length}개 생성`);

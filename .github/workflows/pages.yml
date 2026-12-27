@@ -1,5 +1,7 @@
-# 문서(docs/)와 QA 현황 대시보드를 GitHub Pages에 게시한다 (6단계 기획서, D1=A).
-# 저장소 설정의 Pages 배포 방식이 "GitHub Actions"여야 한다. 저장소에는 아무것도 커밋하지 않는다.
+# 문서(docs/)와 QA 현황 대시보드를 GitHub Pages에 게시한다.
+# 켜려면: Settings → Pages의 배포 방식을 "GitHub Actions"로 바꾸고,
+# Settings → Secrets and variables → Actions → Variables에 PAGES=true를 만든다.
+# 저장소에는 아무것도 커밋하지 않는다.
 # 대상 사이트에 요청을 보내지 않는다. 가장 최근에 끝난 Nightly의 보관물을 읽어 data.json을 만든다.
 name: Pages
 
@@ -30,7 +32,7 @@ jobs:
   build:
     name: 대시보드 데이터 만들기
     # 다른 브랜치에서 수동 실행해도 게시하지 않는다
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.PAGES == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -1,10 +1,10 @@
-// 새 사이트의 폴더 뼈대를 만든다 (5단계 기획서 4.6절). 테스트 코드는 만들지 않는다:
+// 새 사이트의 폴더 뼈대를 만든다. 테스트 코드는 만들지 않는다:
 // 명세가 승인된 뒤에 써야 하고, 선택자와 기대 결과는 사이트마다 새로 정한다.
 //
 // 사용: npm run site:new -- <이름> --ui-url=<주소> [--api-url=<주소>]
 //   예: npm run site:new -- example --ui-url=https://ui.example.test --api-url=https://api.example.test
 // 만든 뒤에는 docs/onboarding/new-site.md의 체크리스트를 따른다.
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const args = process.argv.slice(2);
@@ -35,6 +35,10 @@ const site = {
   api: apiUrl ? { baseURL: apiUrl } : null,
   credentials: { userEnv: `${prefix}_USER`, passwordEnv: `${prefix}_PASSWORD`, publicDemoFile: null },
   secretPatterns: [],
+  // true로 바꾸면 GitHub Actions가 이 사이트를 돌린다. 안정성을 확인한 뒤에 켠다
+  ci: false,
+  // true로 바꾸면 QA 현황 대시보드에 올라간다. 게시되면 누구나 볼 수 있다
+  dashboard: false,
 };
 
 function write(path, content) {
@@ -79,5 +83,12 @@ test('ENV-01 API 서버가 응답한다', async ({ request }) => {
 `,
   );
 }
+
+// 처음 만든 사이트를 기본 사이트로 삼아 --site 없이 실행할 수 있게 한다
+const defaultsFile = join('sites', 'defaults.json');
+const defaults = JSON.parse(readFileSync(defaultsFile, 'utf8'));
+if (uiUrl) defaults.ui ??= name;
+if (apiUrl) defaults.api ??= name;
+write(defaultsFile, `${JSON.stringify(defaults, null, 2)}\n`);
 
 console.log(`${root}를 만들었다. 다음: docs/onboarding/new-site.md 의 체크리스트`);

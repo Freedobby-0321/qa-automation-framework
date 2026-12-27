@@ -2,8 +2,7 @@
 // 시나리오는 sites/<사이트>/ui/explore/<이름>.scenario.js에 있다.
 // 로그인이 필요한 시나리오는 사람이 실행한다 (AI는 공개 사이트에 비밀번호를 입력하지 않는다).
 //
-// 사용: npm run explore:public | explore:login | explore:shop   (기본 UI 사이트)
-//       node scripts/explore-ui.mjs <시나리오> [--site=<이름>]
+// 사용: npm run explore:ui -- <시나리오> [--site=<이름>]
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

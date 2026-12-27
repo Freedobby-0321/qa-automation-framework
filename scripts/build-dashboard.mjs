@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { buildData, BuildError } from './lib/dashboard.mjs';
+import { repoUrl } from './lib/repo.mjs';
 import { knownDefectsSuffix, loadSites } from './lib/sites.mjs';
 
 const args = process.argv.slice(2);
@@ -86,6 +87,7 @@ try {
     mutation,
     generatedAt: new Date().toISOString(),
   });
+  data.repo = repoUrl({ actions: true });
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `${JSON.stringify(data, null, 1)}\n`);
   const count = {};

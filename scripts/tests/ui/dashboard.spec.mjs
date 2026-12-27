@@ -69,3 +69,13 @@ for (const [name, data, message] of banners) {
     if (message !== '새 실패 없음') await expect(page.getByTestId('banner')).not.toContainText('새 실패 없음');
   });
 }
+
+test('DASH-16 배너: 테스트가 하나도 없음', async ({ page }) => {
+  await page.route('**/dashboard/data.json', (route) =>
+    route.fulfill({ json: { generatedAt: '2026-01-01T00:00:00Z', repo: null, runs: [], cases: [], defects: [], mutation: [] } }),
+  );
+  await page.goto('/dashboard/');
+
+  await expect(page.getByTestId('banner')).toContainText('표시할 테스트가 없습니다');
+});
+
