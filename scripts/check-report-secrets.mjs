@@ -24,17 +24,20 @@ const PATTERNS = [
   ['Basic 인증 값', /Basic\s+[A-Za-z0-9+/=]{8,}/],
 ];
 
-// 본 실행의 결과와, API가 있는 사이트의 알려진 결함 실행 결과
+// 본 실행의 결과와, 사이트가 가진 UI·API의 알려진 결함 실행 결과.
+// UI 알려진 결함만 실행한 CI 잡에도 검사할 파일이 있어야 한다.
 const DEFAULT_TARGETS = [
   'reports/results.json',
   'test-results',
   'playwright-report/data',
-  ...sites
-    .filter((site) => site.api)
-    .flatMap((site) => {
-      const suffix = knownDefectsSuffix(site, 'api');
-      return [`reports/results${suffix}.json`, `test-results${suffix}`, `playwright-report${suffix}/data`];
-    }),
+  ...sites.flatMap((site) =>
+    ['ui', 'api']
+      .filter((kind) => site[kind])
+      .flatMap((kind) => {
+        const suffix = knownDefectsSuffix(site, kind);
+        return [`reports/results${suffix}.json`, `test-results${suffix}`, `playwright-report${suffix}/data`];
+      }),
+  ),
 ];
 const BINARY = new Set(['.zip', '.png', '.jpg', '.jpeg', '.webm', '.gif', '.mp4']);
 
