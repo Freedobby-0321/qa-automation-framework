@@ -727,6 +727,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <ul>
 <li>화면을 직접 보다가 브라우저별 결과와 결함 표의 케이스가 <code>[object HTMLElement]</code>로 나오는 버그를 찾았다. 테스트가 그 영역을 보지 않아 통과했었다. DASH-13에 검사를 더해 실패를 확인한 뒤 고쳤다.</li>
 <li>남은 것: 5번(사람의 미리보기 확인), 6번(<code>pages.yml</code>, Pages 배포 방식 변경), 8번. <code>test:dashboard</code>는 아직 CI에 넣지 않았다.</li>
+<li>순서 6의 <code>pages.yml</code>을 작성했다. 셸 단계를 저장소 복사본에서 실제 저장소의 12-26 Nightly 보관물로 실행해, 위와 같은 값의 <code>data.json</code>이 만들어지고 비밀 값 검사를 통과함을 확인했다. Actions에서의 실행과 배포는 확인하지 않았다. Pages 배포 방식 변경은 사람이 한다.</li>
 </ul>
 </article>
 <footer>이 페이지는 <a href="https://github.com/Freedobby-0321/qa-automation-framework/blob/main/docs/plans/step6-dashboard-plan.md">docs/plans/step6-dashboard-plan.md</a>에서 생성했습니다.</footer>

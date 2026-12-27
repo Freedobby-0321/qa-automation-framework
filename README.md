@@ -90,6 +90,7 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | [`ci.yml`](.github/workflows/ci.yml) | PR, 수동 | 타입·린트·문서 최신 확인 → UI P1 스모크(Chromium), API 전체 |
 | [`nightly.yml`](.github/workflows/nightly.yml) | 매일 한국 시간 03시, 수동 | UI 전체(4개 브라우저), API 전체, 알려진 결함(14개)이 **여전히 실패하는지** 확인, UI 결함 주입 규칙이 사이트에 맞는지 확인 |
 | [`mutation.yml`](.github/workflows/mutation.yml) | 수동 | 결함 주입 확인 (요청이 많아 자동으로 돌리지 않음) |
+| [`pages.yml`](.github/workflows/pages.yml) | Nightly 뒤, `main`의 문서·대시보드 변경, 수동 | 문서와 QA 현황 대시보드를 Pages에 게시. 저장소의 Pages 배포 방식이 GitHub Actions여야 합니다 |
 
 - HTML 리포트는 보관물(14일)로 남고, 실패하면 trace와 스크린샷이 함께 올라옵니다.
 - API 결과는 올리기 전에 토큰·비밀번호가 남았는지 검사하고, 걸리면 올리지 않습니다.
