@@ -221,6 +221,22 @@ export const diagrams = {
     text(380, 262, '새 사이트를 붙이다 사이트 폴더 밖을 고치면 그 횟수를 기록한다'),
   ]),
 
+  'dashboard-data': svg('dashboard', 760, 300, '대시보드 데이터가 만들어지는 흐름', (arrow) => [
+    box(12, 20, 164, 60, 'code', ['Nightly 보관물', '결과 JSON']),
+    box(12, 92, 164, 60, 'human', ['결함 주입 판정', '사람이 커밋']),
+    box(12, 164, 164, 60, 'plain', ['저장소', '명세, 결함 기록']),
+    box(12, 236, 164, 52, 'plain', ['테스트 목록 (--list)']),
+    box(270, 112, 190, 76, 'code', ['build-dashboard', '정해 둔 항목만 담는다', 'AI 불필요']),
+    box(532, 120, 88, 60, 'plain', ['data.json']),
+    box(656, 112, 92, 76, 'code', ['Pages', '대시보드', '읽기 전용']),
+    arrow('M176 50H224V132H268'),
+    arrow('M176 122H200V144H268'),
+    arrow('M176 194H224V160H268'),
+    arrow('M176 262H248V176H268'),
+    arrow('M460 150H530'),
+    arrow('M620 150H654'),
+  ]),
+
   'purchase-flow': svg('purchase', 808, 330, '구매 흐름과 취소 경로', (arrow) => [
     box(12, 130, 112, 76, 'plain', ['상품 목록', '담기']),
     box(180, 130, 112, 76, 'plain', ['장바구니', 'Checkout']),
