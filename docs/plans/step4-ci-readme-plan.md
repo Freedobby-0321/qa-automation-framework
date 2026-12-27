@@ -5,7 +5,7 @@
 | 버전 / 상태 | v0.1 / **완료** (승인 D1=A, D2=A, D3=A, D4=A. 결과는 11~13절, 2026-12-21) |
 | 작성일 | 2026-12-21 |
 | 기준 문서 | `docs/qa-framework-plans.html` UI·API 탭 "8. 실행과 리포트" |
-| 대상 | 이 저장소와 GitHub Actions (https://github.com/WindowHyun/qa-automation-framework) |
+| 대상 | 이 저장소와 GitHub Actions (https://github.com/Freedobby-0321/qa-automation-framework) |
 | 선행 | 3단계 완료 (변경이 아직 커밋되지 않음, 6절 1번) |
 
 ## 1. 목적
@@ -234,9 +234,9 @@ AI는 공개 사이트에 비밀번호를 보내지 않는다. **첫 CI 실행�
 
 | 워크플로 | 결과 | 잡 (걸린 시간) |
 |---|---|---|
-| [CI](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730066989) | **성공** | 정적 검사 15초, UI P1 스모크 56초, API 전체 12초 |
-| [Nightly](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730037324) | **성공** | 정적 검사 14초, UI 전체 73초, API 전체 18초, 알려진 결함 확인 53초 |
-| [Mutation](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50730079340) | **실패 (UI 결함 주입)**, API 결함 주입은 성공 | UI 93초 (`npm run test:defects` 단계가 종료 코드 1), API 27초 |
+| [CI](https://github.com/Freedobby-0321/qa-automation-framework/actions/runs/50730066989) | **성공** | 정적 검사 15초, UI P1 스모크 56초, API 전체 12초 |
+| [Nightly](https://github.com/Freedobby-0321/qa-automation-framework/actions/runs/50730037324) | **성공** | 정적 검사 14초, UI 전체 73초, API 전체 18초, 알려진 결함 확인 53초 |
+| [Mutation](https://github.com/Freedobby-0321/qa-automation-framework/actions/runs/50730079340) | **실패 (UI 결함 주입)**, API 결함 주입은 성공 | UI 93초 (`npm run test:defects` 단계가 종료 코드 1), API 27초 |
 
 - 워크플로 문법 오류는 없었다 (GitHub이 4개를 모두 `active`로 등록, 첫 실행에서 시작됨).
 - 비밀 값 검사 단계(API 잡, 알려진 결함 잡)와 알려진 결함 14개 확인 단계가 모두 성공했다. 검사 단계에서 건너뛴 것은 "실패 증거 보관"뿐이며, 실패가 없었으므로 정상이다.
@@ -273,9 +273,9 @@ AI는 공개 사이트에 비밀번호를 보내지 않는다. **첫 CI 실행�
 
 | 워크플로 | 결과 | 잡 (걸린 시간) |
 |---|---|---|
-| [Mutation](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732372901) | **성공** | UI 결함 주입 95초, API 결함 주입 25초 |
-| [Nightly](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732384777) | **성공** | 정적 검사 11초, UI 전체 67초, API 13초, 알려진 결함 확인 60초, **UI 결함 주입 규칙 확인 17초 (처음 실행)** |
-| [CI](https://github.com/WindowHyun/qa-automation-framework/actions/runs/50732393496) | **성공** | 정적 검사 16초, UI 스모크 42초, API 13초 |
+| [Mutation](https://github.com/Freedobby-0321/qa-automation-framework/actions/runs/50732372901) | **성공** | UI 결함 주입 95초, API 결함 주입 25초 |
+| [Nightly](https://github.com/Freedobby-0321/qa-automation-framework/actions/runs/50732384777) | **성공** | 정적 검사 11초, UI 전체 67초, API 13초, 알려진 결함 확인 60초, **UI 결함 주입 규칙 확인 17초 (처음 실행)** |
+| [CI](https://github.com/Freedobby-0321/qa-automation-framework/actions/runs/50732393496) | **성공** | 정적 검사 16초, UI 스모크 42초, API 13초 |
 
 - UI 결함 주입 잡은 10건 중 하나라도 검출하지 못하면 실패하도록 만들어져 있다. 성공했으므로 Linux에서도 **10 / 10 검출**이다 (표 자체는 로그인해야 열려 읽지 못했다).
 - 3개 워크플로 모두 정적 검사, 테스트, 확인 단계에 실패가 없다.

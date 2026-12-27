@@ -1,12 +1,12 @@
 # QA 자동화 프레임워크
 
-[![CI](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/ci.yml)
-[![Nightly](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/nightly.yml/badge.svg)](https://github.com/WindowHyun/qa-automation-framework/actions/workflows/nightly.yml)
+[![CI](https://github.com/Freedobby-0321/qa-automation-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/Freedobby-0321/qa-automation-framework/actions/workflows/ci.yml)
+[![Nightly](https://github.com/Freedobby-0321/qa-automation-framework/actions/workflows/nightly.yml/badge.svg)](https://github.com/Freedobby-0321/qa-automation-framework/actions/workflows/nightly.yml)
 
 **AI가 만들고, 코드가 실행하고, 사람이 승인하는** QA 자동화 포트폴리오 프로젝트입니다.
 Playwright + TypeScript로 공개 데모 사이트 두 곳을 검증합니다: 쇼핑몰 UI [SauceDemo](https://www.saucedemo.com)와 예약 API [Restful-Booker](https://restful-booker.herokuapp.com). (두 사이트의 운영자와는 관계없는 개인 프로젝트입니다.)
 
-**📄 [기획서·명세서 보기](https://windowhyun.github.io/qa-automation-framework/)** (작업 흐름과 화면 흐름 그림 포함)
+**📄 [기획서·명세서 보기](https://freedobby-0321.github.io/qa-automation-framework/)** (작업 흐름과 화면 흐름 그림 포함)
 
 ## 한눈에 보기
 
@@ -48,7 +48,7 @@ Playwright + TypeScript로 공개 데모 사이트 두 곳을 검증합니다: �
 Node.js 20.19 이상(20.x), 22.13 이상(22.x) 또는 24 이상이 필요합니다 (확인한 버전: 26, `.nvmrc`).
 
 ```bash
-git clone https://github.com/WindowHyun/qa-automation-framework.git
+git clone https://github.com/Freedobby-0321/qa-automation-framework.git
 cd qa-automation-framework
 npm ci
 npx playwright install chromium firefox webkit   # UI 테스트용 브라우저. API만 돌리면 필요 없습니다
@@ -78,7 +78,7 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 
 사이트마다 `sites/<이름>/site.json`에 주소와 설정이 있습니다. 위 명령은 인자 없이 기본 사이트(`sites/defaults.json`: UI는 saucedemo, API는 restful-booker)를 쓰고, 다른 사이트는 `npm run test:ui -- --site=<이름>`처럼 고릅니다.
 `BASE_URL`로는 **같은 앱을 띄운 다른 주소**(스테이징 등)로 바꿀 수 있고, API는 `API_BASE_URL`, `API_USERNAME`, `API_PASSWORD`로 바꿀 수 있습니다. UI 비밀번호는 `UI_PASSWORD`입니다. 매번 설정하기 번거로우면 `.env.example`을 `.env`로 복사해 적습니다 (`.env`는 git에서 제외).
-다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://windowhyun.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
+다른 사이트에는 주소만 바꿔서 적용할 수 없습니다. 작업 절차와 도구는 재사용하고 화면 코드와 테스트는 새로 써야 합니다 ([적용 범위, 2단계 기획서 13절](https://freedobby-0321.github.io/qa-automation-framework/plans/step2-shop-test-plan.html)).
 
 ## CI (GitHub Actions)
 

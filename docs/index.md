@@ -1,7 +1,7 @@
 # QA 자동화 프레임워크 문서
 
 AI가 만들고, 코드가 실행하고, 사람이 승인하는 QA 자동화 포트폴리오 프로젝트의 기획서와 명세서입니다.
-저장소: [GitHub](https://github.com/WindowHyun/qa-automation-framework)
+저장소: [GitHub](https://github.com/Freedobby-0321/qa-automation-framework)
 
 ## 작업 흐름
 

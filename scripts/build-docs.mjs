@@ -5,7 +5,7 @@ import { dirname, posix } from 'node:path';
 import { marked } from 'marked';
 import { diagrams } from './diagrams.mjs';
 
-const REPO = 'https://github.com/WindowHyun/qa-automation-framework';
+const REPO = 'https://github.com/Freedobby-0321/qa-automation-framework';
 
 const pages = [
   { source: 'docs/index.md', output: 'docs/index.html', nav: '목차' },
