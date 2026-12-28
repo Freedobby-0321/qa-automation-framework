@@ -1,5 +1,6 @@
 {
   "name": "restful-booker",
+  "dashboard": true,
   "ui": null,
   "api": {
     "baseURL": "https://restful-booker.herokuapp.com"

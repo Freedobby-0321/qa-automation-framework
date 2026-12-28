@@ -6,7 +6,7 @@
 //       npm run test:api:defects    기본 API 사이트
 //       npm run test:defects -- --site=<이름>
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { stripVTControlCharacters } from 'node:util';
@@ -33,7 +33,12 @@ try {
   console.error(error.message);
   process.exit(1);
 }
-const defects = readJson(join(site.dir, kind, 'mutation', 'defects.json'));
+const rules = join(site.dir, kind, 'mutation', 'defects.json');
+if (!existsSync(rules)) {
+  console.error(`사이트 '${site.name}'에는 ${kind} 결함 주입 규칙이 없다 (${rules}). 규칙과 주입 코드를 써야 확인할 수 있다`);
+  process.exit(1);
+}
+const defects = readJson(rules);
 
 // ---- UI: 브라우저가 받는 스크립트를 고친다 (사이트 폴더의 inject.ts) ----
 

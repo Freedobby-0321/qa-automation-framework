@@ -35,6 +35,8 @@ const site = {
   api: apiUrl ? { baseURL: apiUrl } : null,
   credentials: { userEnv: `${prefix}_USER`, passwordEnv: `${prefix}_PASSWORD`, publicDemoFile: null },
   secretPatterns: [],
+  // true면 CI가 리포트, trace, 스크린샷을 올린다. 입력한 비밀번호가 남으므로 공개해도 되는 계정만 쓸 때 켠다
+  uploadTraces: false,
 };
 
 function write(path, content) {

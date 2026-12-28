@@ -24,17 +24,20 @@ const PATTERNS = [
   ['Basic 인증 값', /Basic\s+[A-Za-z0-9+/=]{8,}/],
 ];
 
-// 본 실행의 결과와, API가 있는 사이트의 알려진 결함 실행 결과
+// 본 실행의 결과와, 사이트가 가진 UI·API의 알려진 결함 실행 결과.
+// UI 알려진 결함만 실행한 CI 잡에도 검사할 파일이 있어야 한다.
 const DEFAULT_TARGETS = [
   'reports/results.json',
   'test-results',
   'playwright-report/data',
-  ...sites
-    .filter((site) => site.api)
-    .flatMap((site) => {
-      const suffix = knownDefectsSuffix(site, 'api');
-      return [`reports/results${suffix}.json`, `test-results${suffix}`, `playwright-report${suffix}/data`];
-    }),
+  ...sites.flatMap((site) =>
+    ['ui', 'api']
+      .filter((kind) => site[kind])
+      .flatMap((kind) => {
+        const suffix = knownDefectsSuffix(site, kind);
+        return [`reports/results${suffix}.json`, `test-results${suffix}`, `playwright-report${suffix}/data`];
+      }),
+  ),
 ];
 const BINARY = new Set(['.zip', '.png', '.jpg', '.jpeg', '.webm', '.gif', '.mp4']);
 
@@ -48,16 +51,18 @@ function files(target, found = []) {
   return found;
 }
 
-/** 결과 JSON은 첨부 본문이 base64로 들어 있다. API 테스트(프로젝트 이름 <사이트>/api...)의 것만 풀어서 본다. */
+/** 결과 JSON의 오류 문구, 첨부 본문(base64), 표준 출력을 풀어서 본다. UI와 API를 모두 본다. */
 function jsonTexts(file) {
   const report = JSON.parse(readFileSync(file, 'utf8'));
-  const texts = [];
+  const texts = [JSON.stringify(report.errors ?? [])];
   const walk = (suite) => {
     for (const spec of suite.specs ?? []) {
       for (const test of spec.tests ?? []) {
-        if (!test.projectName.split('/').at(-1).startsWith('api')) continue;
         for (const result of test.results) {
           texts.push(JSON.stringify(result.errors ?? []));
+          for (const out of [...(result.stdout ?? []), ...(result.stderr ?? [])]) {
+            texts.push(out.text ?? Buffer.from(out.buffer ?? '', 'base64').toString('utf8'));
+          }
           for (const a of result.attachments ?? []) {
             if (a.body) texts.push(Buffer.from(a.body, 'base64').toString('utf8'));
           }

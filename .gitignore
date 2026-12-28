@@ -3,6 +3,7 @@ node_modules/
 # 실행 결과
 playwright-report*/
 test-results*/
+upload/
 reports/
 blob-report/
 
@@ -11,4 +12,7 @@ blob-report/
 playwright/.auth/
 
 .env
+
+# 대시보드 데이터는 만들 때마다 새로 생긴다
+docs/dashboard/data.json
 .claude/settings.local.json

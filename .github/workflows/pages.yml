@@ -1,0 +1,87 @@
+# 문서(docs/)와 QA 현황 대시보드를 GitHub Pages에 게시한다 (6단계 기획서, D1=A).
+# 저장소 설정의 Pages 배포 방식이 "GitHub Actions"여야 한다. 저장소에는 아무것도 커밋하지 않는다.
+# 대상 사이트에 요청을 보내지 않는다. 가장 최근에 끝난 Nightly의 보관물을 읽어 data.json을 만든다.
+name: Pages
+
+on:
+  workflow_run:
+    workflows: [Nightly]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - dashboard/**
+      - sites/**
+      - scripts/build-dashboard.mjs
+      - scripts/lib/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 대시보드 데이터 만들기
+    # 다른 브랜치에서 수동 실행해도 게시하지 않는다
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # 실패한 실행도 읽는다. 성공한 실행만 고르면 새 실패가 화면에 나오지 않는다.
+      # 실행이나 보관물이 없으면 그 칸은 화면에 "결과 없음"으로 나온다.
+      - name: 최근 Nightly 결과 받아 data.json 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nightly.yml/runs?branch=main&status=completed&per_page=20" \
+            --jq '[.workflow_runs[] | select(.conclusion == "success" or .conclusion == "failure")][0] // empty | "\(.id) \(.head_sha) \(.html_url)"')
+          args=(--artifacts=artifacts)
+          if [ -n "$run" ]; then
+            read -r id sha url <<< "$run"
+            args+=("--commit=$sha" "--run-url=$url")
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts?per_page=100" \
+              --jq '.artifacts[] | select(.expired | not) | select(.name | test("^(ui-full-report|api-report|known-defects)-[a-z0-9-]+$")) | "\(.id) \(.name)"' \
+              > artifacts/list.txt
+            while read -r artifact name; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > artifacts/download.zip
+              unzip -q -o artifacts/download.zip 'reports/*' -d "artifacts/$name" || [ $? -eq 11 ]
+            done < artifacts/list.txt
+          else
+            echo "::warning::끝난 Nightly 실행이 없다"
+          fi
+          npm run dashboard:build -- "${args[@]}"
+      - name: 게시 파일의 토큰·비밀번호 검사
+        run: node scripts/check-report-secrets.mjs docs/dashboard/data.json
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs
+
+  deploy:
+    name: Pages에 배포
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy
