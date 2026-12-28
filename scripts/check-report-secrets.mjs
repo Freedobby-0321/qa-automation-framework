@@ -51,16 +51,18 @@ function files(target, found = []) {
   return found;
 }
 
-/** 결과 JSON은 첨부 본문이 base64로 들어 있다. API 테스트(프로젝트 이름 <사이트>/api...)의 것만 풀어서 본다. */
+/** 결과 JSON의 오류 문구, 첨부 본문(base64), 표준 출력을 풀어서 본다. UI와 API를 모두 본다. */
 function jsonTexts(file) {
   const report = JSON.parse(readFileSync(file, 'utf8'));
-  const texts = [];
+  const texts = [JSON.stringify(report.errors ?? [])];
   const walk = (suite) => {
     for (const spec of suite.specs ?? []) {
       for (const test of spec.tests ?? []) {
-        if (!test.projectName.split('/').at(-1).startsWith('api')) continue;
         for (const result of test.results) {
           texts.push(JSON.stringify(result.errors ?? []));
+          for (const out of [...(result.stdout ?? []), ...(result.stderr ?? [])]) {
+            texts.push(out.text ?? Buffer.from(out.buffer ?? '', 'base64').toString('utf8'));
+          }
           for (const a of result.attachments ?? []) {
             if (a.body) texts.push(Buffer.from(a.body, 'base64').toString('utf8'));
           }

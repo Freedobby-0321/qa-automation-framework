@@ -3,6 +3,7 @@ node_modules/
 # 실행 결과
 playwright-report*/
 test-results*/
+upload/
 reports/
 blob-report/
 

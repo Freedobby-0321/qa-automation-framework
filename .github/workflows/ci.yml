@@ -46,18 +46,23 @@ jobs:
         with:
           browsers: chromium
       - run: npm run test:ui:smoke -- --site=${{ matrix.site }}
-      - name: 리포트 보관
+      # trace에는 입력한 비밀번호가 남고 검사로 볼 수 없다. site.json의 uploadTraces에 따라 올릴 것을 고른다
+      - name: 올릴 파일 고르기
+        id: pick
         if: ${{ always() }}
+        env:
+          SITE: ${{ matrix.site }}
+        run: node scripts/collect-artifacts.mjs "$SITE"
+      - name: 리포트 보관
+        if: ${{ always() && steps.pick.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-smoke-report-${{ matrix.site }}
-          path: |
-            playwright-report/
-            reports/results.json
+          path: upload/
           retention-days: 14
           if-no-files-found: warn
       - name: 실패 증거 보관 (trace, 스크린샷)
-        if: ${{ failure() }}
+        if: ${{ failure() && steps.pick.outputs.traces == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-smoke-test-results-${{ matrix.site }}
