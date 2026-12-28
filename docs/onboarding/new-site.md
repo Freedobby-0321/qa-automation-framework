@@ -32,6 +32,7 @@ npm run site:new -- <이름> --ui-url=<화면 주소> --api-url=<API 주소>
 | `credentials.userEnv`, `passwordEnv` | 계정을 넘기는 환경 변수 이름. 값은 **코드나 저장소에 넣지 않는다** |
 | `credentials.publicDemoFile` | 사이트가 화면이나 문서에 공개한 데모 계정만 파일로 둘 때의 경로 (사이트 폴더 기준) |
 | `secretPatterns` | 결과에 남으면 안 되는 값의 정규식 (토큰 형식 등). 공통 패턴은 이미 있다 |
+| `uploadTraces` | `true`면 CI가 리포트, trace, 스크린샷을 올린다. **trace에는 입력한 비밀번호가 남으므로** 공개해도 되는 계정만 쓰는 사이트에서 켠다. `false`면 결과 JSON만 검사해서 올린다 |
 | `ci` | `true`면 GitHub Actions가 돌린다 (6절) |
 | `dashboard` | `true`면 QA 현황 대시보드에 올라간다. **게시되면 누구나 본다** |
 
@@ -78,6 +79,8 @@ npm run test:api -- --site=<이름>
 - 테스트가 만든 데이터는 테스트 끝에 지우는 코드를 fixture에 넣는다.
 
 QA 현황 대시보드에 올리려면 `"dashboard": true`를 더한다. 알려진 결함은 `docs/defects.md` 표의 `사이트`, `케이스` 열에 같은 ID로 적어야 대시보드가 만들어진다.
+
+비밀번호를 Secrets로 넘기는 경우에는 테스트 단계가 아니라 **잡의 `env:`**에 둔다. 올릴 파일을 검사하는 단계도 같은 값을 알아야 찾을 수 있다.
 
 ## 7. 끝내기 전
 

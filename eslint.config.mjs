@@ -6,6 +6,7 @@ export default defineConfig(
   globalIgnores([
     'playwright-report*/',
     'test-results*/',
+    'upload/',
     'reports/',
     '.playwright-cli/',
     '.claude/',

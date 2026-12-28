@@ -59,6 +59,7 @@ npm run dashboard:build
 | 값 | 뜻 |
 |---|---|
 | `ci` | `true`면 GitHub Actions가 이 사이트를 돌립니다. 안정성을 확인한 뒤에 켭니다 |
+| `uploadTraces` | `true`면 CI가 trace, 스크린샷, HTML 리포트를 올립니다. 입력한 비밀번호가 남으므로 **공개해도 되는 계정만 쓸 때** 켭니다. 끄면 결과 JSON만 올라갑니다 |
 | `dashboard` | `true`면 대시보드에 올라갑니다. **게시되면 케이스 제목과 결함 내용을 누구나 봅니다** |
 
 나머지 값은 [새 사이트 도입 절차](docs/onboarding/new-site.md)에 있습니다.
@@ -72,7 +73,7 @@ npm run dashboard:build
 | `mutation.yml` | 수동 | 결함 주입 확인 (`mutation/defects.json`을 쓴 사이트만) |
 | `pages.yml` | 켠 경우만 | 문서와 대시보드를 GitHub Pages에 게시 |
 
-- 비밀번호가 필요한 사이트는 저장소 Secrets에 넣고, 테스트 단계에 `env:`로 넘기는 줄을 직접 더해야 합니다.
+- 비밀번호가 필요한 사이트는 저장소 Secrets에 넣고, 잡의 `env:`로 넘기는 줄을 직접 더해야 합니다.
 - 대시보드 게시: Settings → Pages의 Source를 `GitHub Actions`로 바꾸고, Actions Variables에 `PAGES=true`를 만듭니다.
 
 ## 테스트 데이터

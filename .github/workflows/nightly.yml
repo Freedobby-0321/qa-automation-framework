@@ -62,18 +62,23 @@ jobs:
         with:
           browsers: chromium firefox webkit
       - run: npm run test:ui -- --site=${{ matrix.site }}
-      - name: 리포트 보관
+      # trace에는 입력한 비밀번호가 남고 검사로 볼 수 없다. site.json의 uploadTraces에 따라 올릴 것을 고른다
+      - name: 올릴 파일 고르기
+        id: pick
         if: ${{ always() }}
+        env:
+          SITE: ${{ matrix.site }}
+        run: node scripts/collect-artifacts.mjs "$SITE"
+      - name: 리포트 보관
+        if: ${{ always() && steps.pick.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-full-report-${{ matrix.site }}
-          path: |
-            playwright-report/
-            reports/results.json
+          path: upload/
           retention-days: 14
           if-no-files-found: warn
       - name: 실패 증거 보관 (trace, 스크린샷)
-        if: ${{ failure() }}
+        if: ${{ failure() && steps.pick.outputs.traces == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-full-test-results-${{ matrix.site }}
@@ -167,19 +172,19 @@ jobs:
       # 어떤 테스트가 알려진 결함인지는 @known-defect 태그에서 구한다. 사이트가 가진 종류를 모두 확인한다
       - name: 전부 실패했는지 확인
         run: npm run verify:known-defects -- --site=${{ matrix.site }}
-      - name: 토큰·비밀번호 검사
-        id: secrets
+      # trace에는 입력한 비밀번호가 남고 검사로 볼 수 없다. site.json의 uploadTraces에 따라 올릴 것을 고른다
+      - name: 올릴 파일 고르기
+        id: pick
         if: ${{ always() }}
-        run: npm run check:secrets
+        env:
+          SITE: ${{ matrix.site }}
+        run: node scripts/collect-artifacts.mjs "$SITE" --known-defects
       # 실패가 정상인 실행이라 trace와 스크린샷이 항상 남는다. 실패 증거가 올라오는지 여기서 확인한다.
       - name: 리포트와 실패 증거 보관
-        if: ${{ always() && steps.secrets.outcome != 'failure' }}
+        if: ${{ always() && steps.pick.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: known-defects-${{ matrix.site }}
-          path: |
-            playwright-report-${{ matrix.site }}-*-known-defects/
-            reports/results-${{ matrix.site }}-*-known-defects.json
-            test-results-${{ matrix.site }}-*-known-defects/
+          path: upload/
           retention-days: 14
           if-no-files-found: warn

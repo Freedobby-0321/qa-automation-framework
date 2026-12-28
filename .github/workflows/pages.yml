@@ -61,7 +61,7 @@ jobs:
               > artifacts/list.txt
             while read -r artifact name; do
               gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > artifacts/download.zip
-              unzip -q -o artifacts/download.zip 'reports/*' -d "artifacts/$name"
+              unzip -q -o artifacts/download.zip 'reports/*' -d "artifacts/$name" || [ $? -eq 11 ]
             done < artifacts/list.txt
           else
             echo "::warning::끝난 Nightly 실행이 없다"
