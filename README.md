@@ -34,7 +34,8 @@ AI는 사이트에 비밀번호를 입력하지 않습니다. 로그인이 필�
 |---|---|
 | `npm run test:ui`, `npm run test:api` | 전체 테스트 |
 | `npm run test:ui:smoke` | `@P1` 테스트만 |
-| `npm run report` | 결과 리포트 열기 |
+| `npm run report` | 마지막 실행의 결과 리포트 열기 |
+| `npm run explore:cli -- open <주소>` | 브라우저로 화면 탐색 (`site.json`의 선택자 속성 적용) |
 | `npm run test:known-defects`, `npm run test:api:known-defects` | `@known-defect` 테스트 실행 (실패가 정상) |
 | `npm run verify:known-defects` | 알려진 결함이 모두 여전히 실패하는지 확인 |
 | `npm run check` | 타입 검사와 린트 |
@@ -45,7 +46,8 @@ AI는 사이트에 비밀번호를 입력하지 않습니다. 로그인이 필�
 
 다른 사이트를 고르려면 `-- --site=<이름>`을 붙입니다.
 
-실행할 때마다 `reports/results.json`을 덮어씁니다. 이 PC에서 대시보드를 만들 때는 화면과 API를 한 번에 실행하세요.
+실패의 스크린샷과 trace는 `test-results/<사이트>-<ui|api>/`에 남습니다. 리포트와 `reports/results.json`은 실행할 때마다 덮어씁니다.
+ 이 PC에서 대시보드를 만들 때는 화면과 API를 한 번에 실행하세요.
 
 ```bash
 npx playwright test --project=myshop/ui-chromium --project=myshop/api

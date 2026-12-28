@@ -41,7 +41,7 @@ npm run site:new -- <이름> --ui-url=<화면 주소> --api-url=<API 주소>
 
 ## 3. 탐색과 추정 명세
 
-1. 비밀번호 없이 볼 수 있는 화면과 응답만 AI가 탐색한다 (`.claude/skills/qa-test-design`).
+1. 비밀번호 없이 볼 수 있는 화면과 응답만 AI가 탐색한다 (`.claude/skills/qa-test-design`). 화면은 `npm run explore:cli -- open <주소>`로 본다.
 2. 로그인이 필요한 것은 사람이 `sites/<이름>/ui/explore/`나 `api/explore/`의 스크립트를 실행하고, AI는 결과 파일을 읽는다.
 3. `docs/specs/_template.md`를 `sites/<이름>/ui/specs/<기능>.md`로 복사해 쓴다. 기대 결과마다 근거(`문서`, `관찰`, `추정`)를 적는다.
 4. 문서와 관찰이 다르면 맞추지 말고 "불일치" 절에 적어 사람에게 보고한다.

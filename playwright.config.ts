@@ -50,6 +50,10 @@ const suffix = process.env.RESULT_SUFFIX ?? '';
 
 const KNOWN_DEFECT = /@known-defect/;
 
+// 스크린샷과 trace를 두는 폴더. Playwright는 실행하는 프로젝트의 폴더를 비우고 시작하므로,
+// 사이트와 종류별로 나눠 API 실행이 화면 실패의 증거를 지우지 않게 한다.
+const evidenceDir = (site: SiteConfig, kind: 'ui' | 'api') => `test-results${suffix}/${site.name}-${kind}`;
+
 // 같은 앱의 다른 주소는 환경 변수로 교체한다.
 // 한 번에 한 사이트를 고르는 실행이 기본이므로 환경 변수는 모든 사이트에 같은 이름을 쓴다.
 function uiProjects(site: SiteConfig): Project[] {
@@ -57,6 +61,7 @@ function uiProjects(site: SiteConfig): Project[] {
   if (!ui) return [];
   const dir = `./sites/${site.name}/ui`;
   const name = (project: string) => `${site.name}/${project}`;
+  const outputDir = evidenceDir(site, 'ui');
   const shared = {
     baseURL: process.env.BASE_URL ?? ui.baseURL,
     testIdAttribute: ui.testIdAttribute,
@@ -69,12 +74,14 @@ function uiProjects(site: SiteConfig): Project[] {
     {
       // 사이트 장애와 테스트 실패를 구분하기 위해 먼저 실행한다
       name: name('ui-env'),
+      outputDir,
       testDir: `${dir}/env`,
       testMatch: '**/*.check.ts',
       use: chrome,
     },
     {
       name: name('ui-setup'),
+      outputDir,
       testDir: `${dir}/setup`,
       testMatch: '**/*.setup.ts',
       dependencies: [name('ui-env')],
@@ -82,6 +89,7 @@ function uiProjects(site: SiteConfig): Project[] {
     },
     {
       name: name('ui-chromium'),
+      outputDir,
       testDir: `${dir}/tests`,
       testIgnore: mobileSpec,
       grepInvert: KNOWN_DEFECT,
@@ -95,6 +103,7 @@ function uiProjects(site: SiteConfig): Project[] {
     projects.push(
       {
         name: name('ui-firefox'),
+        outputDir,
         testDir: `${dir}/tests`,
         grep,
         dependencies: [name('ui-setup')],
@@ -102,6 +111,7 @@ function uiProjects(site: SiteConfig): Project[] {
       },
       {
         name: name('ui-webkit'),
+        outputDir,
         testDir: `${dir}/tests`,
         grep,
         dependencies: [name('ui-setup')],
@@ -112,6 +122,7 @@ function uiProjects(site: SiteConfig): Project[] {
   if (mobileSpec) {
     projects.push({
       name: name('ui-mobile'),
+      outputDir,
       testDir: `${dir}/tests`,
       testMatch: mobileSpec,
       dependencies: [name('ui-setup')],
@@ -121,6 +132,7 @@ function uiProjects(site: SiteConfig): Project[] {
   projects.push({
     // 알려진 결함. 실패가 그대로 보이며, 본 실행과 따로 돌린다
     name: name('ui-known-defects'),
+    outputDir,
     testDir: `${dir}/tests`,
     testIgnore: mobileSpec,
     grep: KNOWN_DEFECT,
@@ -136,6 +148,7 @@ function apiProjects(site: SiteConfig): Project[] {
   if (!site.api) return [];
   const dir = `./sites/${site.name}/api`;
   const name = (project: string) => `${site.name}/${project}`;
+  const outputDir = evidenceDir(site, 'api');
   const use = {
     baseURL: process.env.API_BASE_URL ?? site.api.baseURL,
     extraHTTPHeaders: { Accept: 'application/json' },
@@ -143,9 +156,10 @@ function apiProjects(site: SiteConfig): Project[] {
     screenshot: 'off' as const,
   };
   return [
-    { name: name('api-env'), testDir: `${dir}/env`, testMatch: '**/*.check.ts', use },
+    { name: name('api-env'), outputDir, testDir: `${dir}/env`, testMatch: '**/*.check.ts', use },
     {
       name: name('api'),
+      outputDir,
       testDir: `${dir}/tests`,
       grepInvert: KNOWN_DEFECT,
       dependencies: [name('api-env')],
@@ -153,6 +167,7 @@ function apiProjects(site: SiteConfig): Project[] {
     },
     {
       name: name('api-known-defects'),
+      outputDir,
       testDir: `${dir}/tests`,
       grep: KNOWN_DEFECT,
       dependencies: [name('api-env')],

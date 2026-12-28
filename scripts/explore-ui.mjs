@@ -6,6 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CLI, cliEnv } from './lib/cli.mjs';
 import { pickSite, splitSiteArg } from './lib/sites.mjs';
 
 const { site: siteName, rest } = splitSiteArg(process.argv.slice(2));
@@ -24,9 +25,9 @@ try {
   process.exit(1);
 }
 
-const cli = 'node_modules/@playwright/cli/playwright-cli.js';
 const session = `${site.name}-${name}`;
-const run = (...args) => execFileSync(process.execPath, [cli, `-s=${session}`, ...args], { encoding: 'utf8' });
+const run = (...args) =>
+  execFileSync(process.execPath, [CLI, `-s=${session}`, ...args], { encoding: 'utf8', env: cliEnv(site) });
 
 // 테스트와 같은 주소를 쓴다. 쿼리·해시는 버리고 경로 끝을 '/'로 맞춘다
 const url = new URL(process.env.BASE_URL ?? site.ui.baseURL);

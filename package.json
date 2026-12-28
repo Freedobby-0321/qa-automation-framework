@@ -21,6 +21,7 @@
     "test:api:stability": "node scripts/run-tests.mjs api-stability",
     "test:api:env": "node scripts/run-tests.mjs api-env",
     "test:api:defects": "node scripts/verify-defects.mjs api",
+    "explore:cli": "node scripts/explore-cli.mjs",
     "explore:ui": "node scripts/explore-ui.mjs",
     "explore:api": "node scripts/site-run.mjs api explore/explore.mjs",
     "report": "playwright show-report",

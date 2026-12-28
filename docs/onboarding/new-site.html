@@ -112,7 +112,7 @@ footer{color:var(--sub);font-size:12px;margin-top:12px}
 <p><code>docs/plans/_template.md</code>를 복사해 단계 기획서를 쓰고 <strong>승인받는다.</strong> 승인 전에는 코드를 쓰지 않는다.</p>
 <h2>3. 탐색과 추정 명세</h2>
 <ol>
-<li>비밀번호 없이 볼 수 있는 화면과 응답만 AI가 탐색한다 (<code>.claude/skills/qa-test-design</code>).</li>
+<li>비밀번호 없이 볼 수 있는 화면과 응답만 AI가 탐색한다 (<code>.claude/skills/qa-test-design</code>). 화면은 <code>npm run explore:cli -- open &lt;주소&gt;</code>로 본다.</li>
 <li>로그인이 필요한 것은 사람이 <code>sites/&lt;이름&gt;/ui/explore/</code>나 <code>api/explore/</code>의 스크립트를 실행하고, AI는 결과 파일을 읽는다.</li>
 <li><code>docs/specs/_template.md</code>를 <code>sites/&lt;이름&gt;/ui/specs/&lt;기능&gt;.md</code>로 복사해 쓴다. 기대 결과마다 근거(<code>문서</code>, <code>관찰</code>, <code>추정</code>)를 적는다.</li>
 <li>문서와 관찰이 다르면 맞추지 말고 &quot;불일치&quot; 절에 적어 사람에게 보고한다.</li>
