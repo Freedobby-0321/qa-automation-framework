@@ -32,7 +32,7 @@ npm run site:new -- <이름> --ui-url=<화면 주소> --api-url=<API 주소>
 | `credentials.userEnv`, `passwordEnv` | 계정을 넘기는 환경 변수 이름. 값은 **코드나 저장소에 넣지 않는다** |
 | `credentials.publicDemoFile` | 사이트가 화면이나 문서에 공개한 데모 계정만 파일로 둘 때의 경로 (사이트 폴더 기준) |
 | `secretPatterns` | 결과에 남으면 안 되는 값의 정규식 (토큰 형식 등). 공통 패턴은 이미 있다 |
-| `uploadTraces` | `true`면 CI가 리포트, trace, 스크린샷을 올린다. **trace에는 입력한 비밀번호가 남으므로** 공개해도 되는 계정만 쓰는 사이트에서 켠다. `false`면 결과 JSON만 검사해서 올린다 |
+| `uploadTraces` | `true`면 CI가 리포트, trace, 스크린샷을 올린다. **trace에는 입력한 비밀번호가 남으므로** 공개해도 되는 계정만 쓰는 사이트에서 켠다. `false`면 결과 JSON만 검사해서 올린다. 비밀번호 환경 변수(`passwordEnv`)가 설정된 잡은 `true`여도 결과 JSON만 올린다 |
 | `ci` | `true`면 GitHub Actions가 돌린다 (6절) |
 | `dashboard` | `true`면 QA 현황 대시보드에 올라간다. **게시되면 누구나 본다** |
 
