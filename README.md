@@ -77,7 +77,7 @@ Windows PowerShell에서 스크립트 실행이 막히면 `npm` 대신 `npm.cmd`
 | `npm run dashboard:build`, `npm run dashboard:serve` | QA 현황 대시보드의 데이터를 만들고 이 PC에서 봅니다 (`sites/<이름>/site.json`의 `dashboard: true`인 사이트) |
 | `npm run dashboard:mutation -- --site=<이름> --kind=<ui\|api>` | 결함 주입 판정을 대시보드 기록(`dashboard/mutation/`)으로 옮깁니다 |
 | `npm run test:dashboard` | 대시보드의 판정 규칙과 화면 테스트 (대상 사이트에 요청을 보내지 않음) |
-| `node scripts/collect-artifacts.mjs <사이트>` | CI가 올릴 파일을 고르고 검사합니다. trace는 `site.json`의 `uploadTraces`가 `true`인 사이트만 올립니다 |
+| `node scripts/collect-artifacts.mjs <사이트>` | CI가 올릴 파일을 고르고 검사합니다. trace는 `site.json`의 `uploadTraces`가 `true`이고 비밀번호 환경 변수가 설정되지 않은 사이트만 올립니다 |
 | `npm run docs:build`, `npm run docs:check` | 기획서·명세서의 HTML과 그림 생성, 최신인지 확인 ([`docs/index.html`](docs/index.html), 원본은 `.md`) |
 
 사이트마다 `sites/<이름>/site.json`에 주소와 설정이 있습니다. 위 명령은 인자 없이 기본 사이트(`sites/defaults.json`: UI는 saucedemo, API는 restful-booker)를 쓰고, 다른 사이트는 `npm run test:ui -- --site=<이름>`처럼 고릅니다.
